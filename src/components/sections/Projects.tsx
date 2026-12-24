@@ -3,13 +3,13 @@ export default function Projects() {
     <section id="projects" className="py-24 bg-white">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
 
-        <div className="text-center mb-16 fade-in">
+        <div className="text-left mb-16 fade-in">
           <div className="inline-flex items-center gap-2 bg-brand-50 border border-brand-200 rounded-full px-4 py-1.5 mb-4">
             <span className="section-dot"></span>
             <span className="text-brand-700 text-xs font-semibold tracking-wide uppercase">Projects</span>
           </div>
           <h2 className="text-3xl sm:text-4xl font-extrabold text-gray-900 mb-4">프로젝트 사례</h2>
-          <p className="text-gray-500 max-w-xl mx-auto">다양한 산업의 디지털 전환을 성공적으로 지원한 경험을 소개합니다.</p>
+          <p className="text-gray-500 max-w-xl">다양한 산업의 디지털 전환을 성공적으로 지원한 경험을 소개합니다.</p>
         </div>
 
         <div className="grid md:grid-cols-3 gap-8">

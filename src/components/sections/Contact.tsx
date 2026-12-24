@@ -1,12 +1,19 @@
 'use client';
 
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import type { ContactFormData } from '@/types/contact';
 
 export default function Contact() {
   const [form, setForm] = useState<ContactFormData>({ name: '', email: '', company: '', message: '' });
   const [errors, setErrors] = useState({ name: false, email: false, message: false });
   const [status, setStatus] = useState<'idle' | 'loading' | 'success' | 'error'>('idle');
+  const [errorMsg, setErrorMsg] = useState('');
+  const [website, setWebsite] = useState(''); // 봇 차단용 숨김 필드
+  const startedAt = useRef(0);
+
+  useEffect(() => {
+    startedAt.current = Date.now();
+  }, []);
 
   const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
@@ -29,15 +36,19 @@ export default function Contact() {
       const res = await fetch('/api/contact', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(form),
+        body: JSON.stringify({ ...form, website, startedAt: startedAt.current }),
       });
       if (res.ok) {
         setStatus('success');
         setForm({ name: '', email: '', company: '', message: '' });
+        startedAt.current = Date.now();
       } else {
+        const data = await res.json().catch(() => null);
+        setErrorMsg(typeof data?.error === 'string' ? data.error : '');
         setStatus('error');
       }
     } catch {
+      setErrorMsg('');
       setStatus('error');
     }
   }
@@ -94,6 +105,7 @@ export default function Contact() {
                   <input
                     type="text"
                     placeholder="홍길동"
+                    maxLength={50}
                     value={form.name}
                     onChange={(e) => setForm({ ...form, name: e.target.value })}
                     className="form-input w-full border border-gray-200 rounded-lg px-4 py-3 text-sm text-gray-900 bg-gray-50"
@@ -107,6 +119,7 @@ export default function Contact() {
                   <input
                     type="email"
                     placeholder="example@company.com"
+                    maxLength={254}
                     value={form.email}
                     onChange={(e) => setForm({ ...form, email: e.target.value })}
                     className="form-input w-full border border-gray-200 rounded-lg px-4 py-3 text-sm text-gray-900 bg-gray-50"
@@ -118,6 +131,7 @@ export default function Contact() {
                   <input
                     type="text"
                     placeholder="(주)귀사명"
+                    maxLength={100}
                     value={form.company}
                     onChange={(e) => setForm({ ...form, company: e.target.value })}
                     className="form-input w-full border border-gray-200 rounded-lg px-4 py-3 text-sm text-gray-900 bg-gray-50"
@@ -130,11 +144,27 @@ export default function Contact() {
                   <textarea
                     rows={4}
                     placeholder="프로젝트 개요, 문의 사항 등을 입력해 주세요."
+                    maxLength={5000}
                     value={form.message}
                     onChange={(e) => setForm({ ...form, message: e.target.value })}
                     className="form-input w-full border border-gray-200 rounded-lg px-4 py-3 text-sm text-gray-900 bg-gray-50 resize-none"
                   />
                   {errors.message && <p className="text-xs text-red-500 mt-1">문의 내용을 입력해 주세요.</p>}
+                </div>
+
+                {/* 봇 차단용 숨김 필드: 사람에게는 보이지 않음 */}
+                <div aria-hidden="true" className="absolute -left-[9999px] w-px h-px overflow-hidden">
+                  <label>
+                    Website
+                    <input
+                      type="text"
+                      name="website"
+                      tabIndex={-1}
+                      autoComplete="off"
+                      value={website}
+                      onChange={(e) => setWebsite(e.target.value)}
+                    />
+                  </label>
                 </div>
               </div>
 
@@ -154,8 +184,8 @@ export default function Contact() {
               )}
               {status === 'error' && (
                 <div className="mt-4 p-4 bg-red-50 border border-red-200 rounded-xl text-center">
-                  <p className="text-red-700 font-semibold text-sm">문의 전송에 실패했습니다.</p>
-                  <p className="text-red-600 text-xs mt-1">잠시 후 다시 시도하거나 이메일로 직접 문의해 주세요.</p>
+                  <p className="text-red-700 font-semibold text-sm">{errorMsg || '문의 전송에 실패했습니다.'}</p>
+                  <p className="text-red-600 text-xs mt-1">잠시 후 다시 시도하거나 이메일(cloud.jung@utcloud.io)로 직접 문의해 주세요.</p>
                 </div>
               )}
             </form>

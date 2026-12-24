@@ -3,13 +3,13 @@ export default function Services() {
     <section id="services" className="py-24 bg-white">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
 
-        <div className="text-center mb-16 fade-in">
+        <div className="text-left mb-16 fade-in">
           <div className="inline-flex items-center gap-2 bg-brand-50 border border-brand-200 rounded-full px-4 py-1.5 mb-4">
             <span className="section-dot"></span>
             <span className="text-brand-700 text-xs font-semibold tracking-wide uppercase">Services</span>
           </div>
           <h2 className="text-3xl sm:text-4xl font-extrabold text-gray-900 mb-4">주요 서비스</h2>
-          <p className="text-gray-500 max-w-xl mx-auto">기업의 디지털 전환에 필요한 모든 클라우드 솔루션을 제공합니다.</p>
+          <p className="text-gray-500 max-w-xl">기업의 디지털 전환에 필요한 모든 클라우드 솔루션을 제공합니다.</p>
         </div>
 
         <div className="grid md:grid-cols-3 gap-8">

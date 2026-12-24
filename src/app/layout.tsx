@@ -11,7 +11,7 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
-  title: 'UTCloud — 클라우드 네이티브 시대를 선도하다',
+  title: 'UTCloud - 클라우드 네이티브 전문기업 유티클라우드',
   description: 'UTCloud는 Cloud Native 기술 기반의 인프라 혁신을 선도하는 IT 전문 기업입니다.',
   openGraph: {
     type: 'website',
